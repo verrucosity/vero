@@ -44,6 +44,21 @@
   --border-green: #C0D8B8;
 }
 
+html[data-theme="dark"] {
+  --paper:       #0F1711;
+  --cream-100:   #18221A;
+  --cream-200:   #213025;
+  --cream-300:   #2A3B2E;
+
+  --text-headline: #F3F6EE;
+  --text-primary:  #E4EBDD;
+  --text-body:     #C5D0BF;
+  --text-muted:    #9DAB97;
+
+  --border-soft:  #2B3C2F;
+  --border-green: #35533A;
+}
+
 /* ── Tailwind v4 Theme Extension ── */
 @theme inline {
   --color-paper:        var(--paper);
@@ -94,6 +109,7 @@ body {
   color: var(--text-body);
   font-family: var(--font-lato), system-ui, sans-serif;
   line-height: 1.65;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -310,6 +326,46 @@ h1, h2, h3, h4, h5, h6 {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 2px 28px rgba(0,0,0,0.07);
+}
+
+html[data-theme="dark"] .nav-solid {
+  background-color: rgba(15,23,17,0.88);
+  box-shadow: 0 2px 28px rgba(0,0,0,0.4);
+}
+
+.theme-toggle {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: color-mix(in srgb, var(--paper) 80%, white 20%);
+  color: var(--verde-700);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.theme-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: opacity 0.2s ease;
+}
+
+.theme-icon.is-hidden {
+  opacity: 0;
+}
+
+html[data-theme="dark"] .theme-toggle {
+  background-color: color-mix(in srgb, var(--paper) 92%, black 8%);
+  color: #D9E7D2;
 }
 
 /* ── Testimonials ── */

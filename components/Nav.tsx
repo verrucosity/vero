@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const links = [
   { label: "Our Story",  href: "#about"       },
@@ -67,41 +68,47 @@ export default function Nav() {
             ))}
           </nav>
 
-          {/* ── Desktop CTA ── */}
-          <a href="#order" className="btn-primary hidden md:inline-flex py-2.5 px-6 text-sm">
-            Order Now
-          </a>
+          {/* ── Desktop CTA + Theme ── */}
+          <div className="hidden md:flex items-center gap-3">
+            <ThemeToggle />
+            <a href="#order" className="btn-primary py-2.5 px-6 text-sm">
+              Order Now
+            </a>
+          </div>
 
           {/* ── Mobile Hamburger ── */}
-          <button
-            className="md:hidden flex flex-col justify-center gap-[5px] p-2 rounded-md"
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle navigation"
-            aria-expanded={open}
-          >
-            <span
-              className="block w-6 h-[2px] rounded transition-all duration-300 origin-center"
-              style={{
-                backgroundColor: "var(--verde-800)",
-                transform: open ? "rotate(45deg) translate(2px, 7px)" : undefined,
-              }}
-            />
-            <span
-              className="block w-6 h-[2px] rounded transition-all duration-300"
-              style={{
-                backgroundColor: "var(--verde-800)",
-                opacity: open ? 0 : 1,
-                transform: open ? "scaleX(0)" : undefined,
-              }}
-            />
-            <span
-              className="block w-6 h-[2px] rounded transition-all duration-300 origin-center"
-              style={{
-                backgroundColor: "var(--verde-800)",
-                transform: open ? "rotate(-45deg) translate(2px, -7px)" : undefined,
-              }}
-            />
-          </button>
+          <div className="md:hidden flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              className="flex flex-col justify-center gap-[5px] p-2 rounded-md"
+              onClick={() => setOpen((v) => !v)}
+              aria-label="Toggle navigation"
+              aria-expanded={open}
+            >
+              <span
+                className="block w-6 h-[2px] rounded transition-all duration-300 origin-center"
+                style={{
+                  backgroundColor: "var(--verde-800)",
+                  transform: open ? "rotate(45deg) translate(2px, 7px)" : undefined,
+                }}
+              />
+              <span
+                className="block w-6 h-[2px] rounded transition-all duration-300"
+                style={{
+                  backgroundColor: "var(--verde-800)",
+                  opacity: open ? 0 : 1,
+                  transform: open ? "scaleX(0)" : undefined,
+                }}
+              />
+              <span
+                className="block w-6 h-[2px] rounded transition-all duration-300 origin-center"
+                style={{
+                  backgroundColor: "var(--verde-800)",
+                  transform: open ? "rotate(-45deg) translate(2px, -7px)" : undefined,
+                }}
+              />
+            </button>
+          </div>
         </div>
       </div>
 

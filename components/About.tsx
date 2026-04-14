@@ -178,7 +178,7 @@ export default function About() {
                         color: "rgba(255,255,255,0.75)",
                       }}
                     >
-                      Vero, Founder &amp; Head Baker
+                      Vero &amp; Aisha, Founders &amp; Head Bakers
                     </p>
                   </div>
                 </div>
